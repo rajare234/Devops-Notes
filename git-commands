@@ -1,0 +1,13 @@
+Command	Purpose
+mkdir myproject 
+git init	Initialize repository
+create file vi file.txt
+git add	Move files to staging
+git commit	Save changes locally
+git remote add origin URL	Connect to GitHub
+git push -u origin main	First push
+git push	Subsequent pushes
+git status	Check repository status
+git remote -v	Verify remote URL
+
+Interview tip: The -u option sets the upstream tracking branch during the first push. Later, git push is sufficient.
