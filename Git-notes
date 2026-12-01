@@ -1,0 +1,206 @@
+Check Git Version
+git --version: Check the version of Git installed on the local machine.
+
+Install Git on RHEL-based Linux OS
+sudo yum install git -y: Install Git using the package manager.
+
+
+Git Architecture:
+Working Directory
+Definition: The working directory is the place where you create, modify, and delete files. It is essentially your project's folder on your local machine.
+Details: When you start working on a project, you make changes to files in the working directory. These changes are not tracked by Git until you explicitly tell Git to start tracking them. Think of the working directory as your workspace where you do all your development work.
+
+Staging Area (Index)
+Definition: The staging area, also known as the index, is a place where you can group changes that you want to include in your next commit.
+Details: After making changes in the working directory, you can selectively choose which changes to include in the next commit by staging them. Staging is like preparing a snapshot of the changes you want to commit. This allows you to review and organise your changes before committing them to the repository.
+
+Local Repository
+Definition: The local repository is a database stored on your local machine that contains all the committed changes and the project's version history.
+Details: When you commit changes, they are saved in the local repository. The local repository keeps track of all the versions of your project, allowing you to revert to previous versions if needed. It is like a history book of your project, recording every significant change you make.
+
+Remote Repository
+Definition: A remote repository is a version of your project that is hosted on the internet or a network. It is used for collaboration and backup.
+Details: You can push your committed changes from the local repository to a remote repository (e.g., GitHub, GitLab, Bitbucket). This allows multiple developers to work on the same project, sharing their changes with each other. The remote repository acts as a central hub where all team members can access the latest version of the project.
+
+
+
+Git Basic commands
+Git bash: https://git-scm.com/downloads --> This is an alternative to putty.
+
+Check Repository Status
+git status: Check if the repository is initialized and track changes in files/folders. This command also shows the status of the working directory and the staging area.
+
+Initialize a Git Repository
+git init: Initialize a new Git repository locally. This creates a .git directory in your project folder, which contains all the necessary metadata for the repository.
+
+
+git add <filename>: Add changes from the working directory to the staging area. This marks the changes as ready to be committed.
+
+Commit Changes
+git commit -m "<message>": Commit staged changes to the local repository with a descriptive message. The -m flag allows you to include a commit message describing the changes.
+
+
+View Commit History
+git log: Display a log of all commits in the current branch. It shows the commit hash, author, date, and commit message.
+git log --oneline: Display a concise log of commits, showing only the commit hash and message.
+
+User Configuration
+git config user.name: Check the configured username.
+git config user.email: Check the configured email.
+git config --global user.name "<user-name>": Set the global username. This username will be used for all repositories on the local machine.
+git config --global user.email "<email-id>": Set the global email. This email will be used for all repositories on the local machine.
+
+
+Clone a Repository
+git clone <repo>: Clone a remote repository from GitHub to the local machine. This command creates a copy of the remote repository on your local machine.
+
+https://github.com/saikiran-private/tetris
+https://github.com/<organization name>/<repo name>
+
+Branches
+git branch: List all branches in the repository. The current branch is highlighted with an asterisk.
+git branch <branch_name>: Create a new branch. The new branch is based on the current branch.
+git switch <branch_name>: Switch to a specified branch. This command is used to navigate between different branches in the repository.
+git branch -m <new_branch_name>: Rename the current branch to the specified new name.
+git branch -d <branch_name>: Delete a specified branch. The branch must be fully merged into the current branch before deletion.
+git checkout -b <new_branch>: Create and switch to a new branch. It is a shorthand for creating a new branch and checking it out in a single command.
+
+
+Manage Remote Repositories
+git remote -v: List all remote repositories. This shows the short names (aliases) and URLs of the remote repositories.
+git remote add <name> <repo_url>: Add a new remote repository. This allows you to push and pull changes to and from the specified remote repository.
+git push -u <alias-name> <branch>: Push changes to a specific remote repository and branch. The -u flag sets the upstream branch for the current branch.
+
+Rename Remote Alias
+git remote rename <old_name> <new_name>: Rename a remote repository alias.
+
+
+git push --set-upstream origin <branch_name> :When you create a new local branch and want to push it for the first time to a remote repository.
+
+git branch --set-upstream-to=origin/<branch_name> <local_branch_name> change or set the upstream branch for an existing local branch.
+
+What Does “Upstream” Mean?
+The upstream (or tracking) branch is the remote branch that your local branch is associated with. When this relationship is set, you can use simple commands like git pull and git push without needing to specify the remote branch, and Git will know which branch to use.
+
+Merge Branches
+git merge <branch_name>: Merge changes from a specified branch into the current branch. This integrates the changes from the specified branch into the current branch.
+
+Personal Access Token (PAT)
+https://<git_token>@github.com/<account_name>/<repo_name>.git: Use PAT for authentication. This is useful for accessing private repositories or when two-factor authentication is enabled.
+
+
+Add in the linux .bashrc
+alias gs="git status"
+alias gl="git log"
+alias glo="git log --oneline"
+alias gc="git checkout"
+alias gb="git branch"
+
+
+HEAD Concept
+HEAD: A pointer to the latest commit in the current branch. It represents the most recent commit on the current branch and serves as a reference point for various Git operations.
+
+
+
+Pull Requests
+Pull Request: Propose changes from one branch to another for review and merging. This is a common workflow in collaborative projects.
+
+Rebase and Merge
+git rebase <branch_name>: Apply changes of the current branch on top of another branch. This can lead to a cleaner commit history compared to git merge.
+git rebase -i HEAD~N: Interactive rebase for the last N commits. Allows you to modify, squash, or reorder commits interactively.
+
+
+**Reference Log**
+`git reflog`: Show a log of all reference changes. This includes branch checkouts, commit amends, and other operations. Useful for recovering lost commits.
+
+**Cherry-Pick Commits**
+`git cherry-pick <commit-ID>`: Apply changes from a specific commit to the current branch. This is useful for applying specific changes without merging an entire branch.
+
+**Stash Changes**
+`git stash`: Temporarily save changes that are not ready to be committed. This allows you to switch branches or perform other operations without losing your changes.
+`git stash pop`: Apply and remove the most recent stash. This restores the changes saved by the most recent git stash command.
+
+**Squash Commits**
+Squashing: Combine multiple commits into a single commit. This is often used to create a cleaner and more comprehensible commit history.
+
+**.gitignore File**
+.gitignore: Specify files and directories for Git to ignore. Commonly used for excluding build artifacts, temporary files, and sensitive information.
+
+**Clone Specific Branch**
+`git clone <git_repo_url> -b <branch_name>`: Clone a repository and check out a specific branch. This is useful when you only need a specific branch from a repository.
+
+**Credentials helper**
+
+`git config --global credential.helper store`: to store your credentials in plain text (note that this is less secure because they're stored unencrypted).  After running this, the next time you push or pull, Git will prompt you for your username and password and then save them in the `~/.git-credentials` file for future use
+
+Additionally, if you're on Windows or macOS, you might choose platform-specific credential helpers for better security. 
+For example, on macOS you can use the macOS Keychain with:
+`git config --global credential.helper osxkeychain`
+
+And on Windows, you can use the Git Credential Manager with:
+
+`git config --global credential.helper manager-core`
+
+
+
+Assignments:
+1. Use git tag to create and manage tags.
+2. Compare git revert vs git reset vs git restore.
+3. Create a pull request, add collaborators, and get reviews.
+4. Understand GitHub Actions for CI/CD. --> this can be ignored for now
+
+
+Task1: Branching & Merging
+•	Initialize a new Git repo called git_practice.
+•	Create a new branch feature/login.
+•	Add a file [login.sh](http://login.sh/) and commit changes.
+•	Switch to main, create another file [readme.md](http://readme.md/), and commit.
+•	Merge feature/login into main.
+•	Resolve any merge conflicts if they occur.
+•	Push all branches to GitHub.
+
+Task2: Revert & Reset
+•	Create a Git repo git_reset_revert_demo.
+•	Add 3 commits by modifying a file demo.txt.
+•	Use git log to identify commit hashes.
+•	Use git revert to undo the second commit without removing history.
+•	Then use git reset --hard to go back to the first commit.
+•	Push final repo to GitHub and share screenshot of git log --oneline.
+
+Task3: Git Stash Scenario
+•	Create a repo stash_practice.
+•	Modify two files and don’t commit them.
+•	Run git stash to temporarily save your work.
+•	Switch to a new branch bugfix and make a new commit.
+•	Return to main and apply your stash using git stash apply.
+•	Push final code and share output of git stash list.
+
+Task4: Cherry-pick Practice
+•	Create repo cherrypick_demo.
+•	Create a branch featureA and make 3 commits.
+•	Switch to main and cherry-pick only the 2nd commit from featureA.
+•	Verify using git log that only that commit was added.
+•	Push to GitHub and share screenshots of logs before & after cherry-pick.
+
+Task5: Rebase Scenario
+•	Create a repo rebase_practice.
+•	Create branches main and feature/db.
+•	Add a few commits in both branches.
+•	Rebase feature/db on top of main.
+•	Resolve any conflicts and complete the rebase.
+•	Push both branches and share git log --graph --oneline --all.
+
+Task6: Tagging & Release
+•	Create a repo release_versioning.
+•	Make 3 commits (v1 feature, v2 feature, v3 feature).
+•	Tag each commit as v1.0, v2.0, v3.0.
+•	Push all tags to GitHub.
+•	Share output of git tag -l and screenshot from GitHub showing releases.
+
+Task7: Git Collaboration Simulation
+•	Create a new repo on GitHub and clone it locally.
+•	Create a branch feature/api.
+•	Make some commits, push to GitHub, and open a Pull Request (PR).
+•	Merge the PR using GitHub UI.
+•	Pull changes back to your local repo and verify.
+•	Share link to the PR and output of git branch -a.

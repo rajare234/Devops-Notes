@@ -1,0 +1,43 @@
+Maven:
+
+It is not only a  build tool for java application, it is also project management tool which manages the complete build lifecycle. 
+Maven has the capabilities to extend the functionilty by adding plugins. 
+
+Maven Directory Structure:
+bin: It contains batch files and maven commands are saved here
+conf: It contains configuration files like settings.xml
+lib: it contains jar files
+
+You can do this installation or you can follow the below documentation mentioned in the website also. 
+step 1: Goto this link: https://maven.apache.org/download.cgi
+step 2: select the package that you want to install: here we will be going with apache-maven-3.10.2-bin.tar.gz which can be pulled using the below command
+step3: wget https://dlcdn.apache.org/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz
+step 4: sudo tar xzf apache-maven-3.10.2-bin.tar.gz -C /opt
+step 5: sudo vi /etc/profile.d/maven.sh
+then add the below 2 lines
+export M2_HOME=/opt/apache-maven-3.10.2
+export PATH=${M2_HOME}/bin:${PATH}
+
+step 6: sudo chmod +x /etc/profile.d/maven.sh
+step 7: source /etc/profile.d/maven.sh
+step 8: mvn --version
+
+
+
+Maven installation:
+maven - central repo -->https://repo.maven.apache.org/maven2/
+install java- https://computingforgeeks.com/how-to-install-java-11-openjdk-11-on-rhel-8/
+install maven-- https://tecadmin.net/install-apache-maven-on-centos/
+pom.xml example-- https://www.javatpoint.com/maven-pom-xml
+maven lifecycle --> https://www.geeksforgeeks.org/maven-lifecycle-and-basic-maven-commands/#:~:text=mvn%20clean%3A%20Cleans%20the%20project,Runs%20tests%20for%20the%20project.
+maven commands cheatsheet --> https://www.digitalocean.com/community/tutorials/maven-commands-options-cheat-sheet
+springboot Application: https://www.geeksforgeeks.org/how-to-build-and-deploy-spring-boot-application-in-tomcat-for-devops/
+
+Git repo with test cases: https://github.com/saikiran-private/java-code-sample-with-unit-test-cases
+
+
+
+Build using Makefile for C/C++ :
+https://youtu.be/_r7i5X0rXJk?si=M2BKQVeL7foIE7br
+
+
