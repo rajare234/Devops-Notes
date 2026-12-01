@@ -1,0 +1,12 @@
+Step 1: Create a repository on GitHub
+
+Create a repository, for example, DevOps-notes.
+https://github.com/username/DevOps-notes.git
+Command	Purpose
+git clone URL	Download remote repository
+cd foldername	Enter project directory
+ls -l	List files
+git status	Check repository status
+git remote -v	Check remote URL
+git pull	Download and integrate latest changes
+git fetch	Download changes without merging
